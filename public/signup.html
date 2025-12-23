@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign Up</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #2e0249, #570a57, #a91079, #f806cc);
+      font-family: Arial, sans-serif;
+    }
+    .brand {
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      font-size: 20px;
+      font-weight: bold;
+      color: white;
+    }
+    .container {
+      width: 380px;
+      padding: 30px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      text-align: center;
+    }
+    .container h2 {
+      margin-bottom: 20px;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.4);
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+    .container label {
+      display: block;
+      text-align: left;
+      margin: 10px 0 5px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .container input,
+    .container select {
+      width: 100%;
+      padding: 12px 20px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      height: 45px;
+      box-sizing: border-box;
+    }
+    .container select option {
+      background: #2e0249;
+      color: #fff;
+    }
+    .container button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+    .container button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #2575fc, #6a11cb);
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="brand">ReServeHub</div>
+
+  <div class="container">
+    <h2>SIGN UP</h2>
+
+    <form action="/signup" method="post" enctype="multipart/form-data">
+      <!-- Role Dropdown -->
+      <label for="role">Select Role</label>
+      <select id="role" name="role" required onchange="showFields()">
+        <option value="">-- Select Role --</option>
+        <option value="Customer">Customer</option>
+        <option value="Dealer">Dealer</option>
+        <option value="Business">Business</option>
+        <option value="NGO">NGO</option>
+        <option value="Admin">Admin</option>
+      </select>
+
+      <!-- Username -->
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" placeholder="Enter Username" required />
+
+      <!-- Password -->
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Enter Password" required />
+
+      <!-- Dealer Extra Fields -->
+      <div id="dealerFields" class="hidden">
+        <label for="dealerLicense">Business License Photo</label>
+        <input type="file" id="dealerLicense" name="dealerLicense" accept="image/*,application/pdf" />
+
+        <label for="dealerId">Authorized Person ID Proof (Aadhar / PAN) </label>
+        <input type="file" id="dealerId" name="dealerId" accept="image/*,application/pdf" />
+      </div>
+
+      <!-- Business Extra Fields -->
+      <div id="businessFields" class="hidden">
+        <label for="companyCert">Company Registration Certificate</label>
+        <input type="file" id="companyCert" name="companyCert" accept="image/*,application/pdf" />
+
+        <label for="businessId">Authorized Person ID Proof (PAN / Aadhaar)</label>
+        <input type="file" id="businessId" name="businessId" accept="image/*,application/pdf" />
+      </div>
+
+      <!-- NGO Extra Fields -->
+      <div id="ngoFields" class="hidden">
+        <label for="ngoCert">NGO Registration Certificate</label>
+        <input type="file" id="ngoCert" name="ngoCert" accept="image/*,application/pdf" />
+
+        <label for="ngoId">Authorized Person ID Proof (Aadhar / PAN )</label>
+        <input type="file" id="ngoId" name="ngoId" accept="image/*,application/pdf" />
+      </div>
+
+      <!-- Signup Button -->
+      <button type="submit">Sign Up</button>
+    </form>
+  </div>
+
+  <script>
+    function showFields() {
+      const role = document.getElementById("role").value;
+      document.getElementById("dealerFields").classList.add("hidden");
+      document.getElementById("businessFields").classList.add("hidden");
+      document.getElementById("ngoFields").classList.add("hidden");
+
+      if (role === "Dealer") {
+        document.getElementById("dealerFields").classList.remove("hidden");
+      } else if (role === "Business") {
+        document.getElementById("businessFields").classList.remove("hidden");
+      } else if (role === "NGO") {
+        document.getElementById("ngoFields").classList.remove("hidden");
+      }
+    }
+
+    // ✅ Show alerts from query parameters
+    const params = new URLSearchParams(window.location.search);
+    if (params.has("error")) {
+      alert(params.get("error"));
+      window.location.href = "/login.html";
+    }
+    if (params.has("success")) {
+      alert(params.get("success"));
+      window.location.href = "/login.html";
+    }
+  </script>
+</body>
+</html>

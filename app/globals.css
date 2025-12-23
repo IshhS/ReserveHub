@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --background: #e0e8e0; /* Light greenish-grey */
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #3a403a; /* Darker greenish-grey for dark mode */
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  animation: background-fade 10s infinite alternate; /* Apply subtle background animation */
+}
+
+/* Keyframes for subtle background animation */
+@keyframes background-fade {
+  0% {
+    background-color: #e0e8e0; /* Starting light greenish-grey */
+  }
+  100% {
+    background-color: #e5ede5; /* Slightly different light greenish-grey */
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    animation: dark-background-fade 10s infinite alternate;
+  }
+  @keyframes dark-background-fade {
+    0% {
+      background-color: #3a403a; /* Starting darker greenish-grey */
+    }
+    100% {
+      background-color: #404540; /* Slightly different darker greenish-grey */
+    }
+  }
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  /* Removed height: 100% and any overflow: hidden to ensure full scrollability */
+}
+
+.glassmorphism {
+  background: rgba(255, 255, 255, 0.15); /* Semi-transparent white */
+  backdrop-filter: blur(10px); /* Blur effect */
+  border: 1px solid rgba(255, 255, 255, 0.2); /* Subtle border */
+  /* Add any other styles you want for glassmorphism */
+}
+
+/* Remove the .blur-content class */

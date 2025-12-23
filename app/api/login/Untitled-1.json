@@ -1,0 +1,7 @@
+{
+  "message": "Login successful!",
+  "user": {
+    "username": "Shigam",
+    "role": "Customer" // This is crucial for the frontend redirection
+  }
+}
